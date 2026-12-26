@@ -1,5 +1,7 @@
 # Bug Hunt Report — Public Gallery & Latest Build
 
+> **Historical report — superseded, kept for the record.** This audit was run on 10 Dec 2026 against commit `406ab68`, when the site still had the old layout and a 4-plate placeholder gallery. The site has since been rebuilt on May UI, the gallery now carries 136 real photographs as AVIF-only files with a universal lightbox, and the build is 484 files / 14.36 MB. See `README.md` and `DESIGN.md` for the current state; everything below describes that earlier build only.
+
 **Date:** Thu Dec 10 2026
 **Branch:** `testing`
 **Commit under test:** `406ab68` (`chore(profile): update location to Ayodhya, Uttar Pradesh`)

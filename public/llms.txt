@@ -1,8 +1,9 @@
 # Mani Ratan Pratap Singh (MRPS)
 
-> Personal portfolio, digital salon, and systems architecture hub of Mani Ratan Pratap Singh.
+> Quiet personal website, photographic monograph, and project index of Mani Ratan Pratap Singh.
 > About: "I’m not a professional programmer. I enjoy exploring ideas, experimenting with AI coding tools. I just build what I find interesting and have fun along the way."
-> Canonical Portfolio: https://maniratansingh.com
+> Canonical Website: https://maniratansingh.com
+> Photo Gallery: https://maniratansingh.com/gallery
 > Engineering Workbench & Homelab: https://mrps.in
 > Direct Communication: email@mrps.in
 
@@ -10,6 +11,13 @@
 Mani Ratan Pratap Singh (MRPS) is a technology generalist, systems builder, and photographer based in Ayodhya, Uttar Pradesh, India.
 His work converges at the intersection of tactile physical electronics, high-concurrency public systems, optical shader design, and local Apple Silicon AI compute clusters.
 He emphasizes purposeful simplicity, edge performance, sub-second latency, and zero surveillance telemetry.
+
+## This Website — maniratansingh.com
+- Stack: Next.js 16 App Router (static export), React 19, TypeScript, May UI design system with a restrained neutral Liquid Glass layer; hosted on Cloudflare Workers Static Assets.
+- Pages: Home (Live Lock Screen hero, featured work, photo previews, contact), Work (`/work`, 18 public projects synced from GitHub), Photos (`/gallery`, 136 original photographs in 8 collections), About (`/about`), Connect (`/connect`, email + vCard), Vault (`/vault`, placeholder until private links and access control are enabled).
+- Photography: 136 photographs in eight collections — Astrophotography & Night Sky (4), Light Painting & Long Exposure (12), Architecture & Heritage (17), Macro, Nature & Wildlife (25), Water, Reflections & High Speed (13), Street, Documentary & Culture (17), Landscapes, Sunsets & Skies (31), Creative, Abstract & Still Life (17). AVIF only (480w / 800w / up to 1280w); 390 files, 11.4 MB. The viewer is universal: opening any photo, from any filter, walks all 136 in collection order with Next/Previous, arrow keys or swipe, and loops from 136 back to 1.
+- Design: neutral palette — light #f5f5f7, dark #000000; one icon-only theme toggle with a circular View Transition; a small reactive robot companion in the header; four-item floating mobile tab bar; reduced motion respected.
+- Machine-readable: `/llms.txt`, `/llms-full.txt`, Schema.org JSON-LD, `sitemap.xml`, `robots.txt`, PWA manifest.
 
 ## Key Projects & Systems
 
@@ -25,7 +33,7 @@ He emphasizes purposeful simplicity, edge performance, sub-second latency, and z
 - [Sant Kabir Eye Hospital](https://santkabireyehospital.piecs.org/): A fast, fully static website for Sant Kabir Eye Hospital in Basti, Uttar Pradesh, with online appointment requests routed to staff via Telegram and clear details on eye care, diagnostics and PM-JAY support.
 - [Jellyfin Liquid Glass](https://github.com/maniratansingh/jellyfin-liquid-glass): A luxury Liquid Glass CSS theme for Jellyfin, built on the Abyss Jellyfin foundation by AumGupta. It layers refracting frosted panels, an 8-colour shifting mesh backdrop, floating pill-shaped player controls and a calm three-button media detail page over the whole web client.
 - [MRPS Music — Web Vinyl Player](https://maniratansingh.github.io/aesthetic-music-player/): A glassy web audio player built around an interactive vinyl turntable, a procedural WebGL ambient shader, structured playlists and an installable PWA shell. It also supports car and steering-wheel controls through the Media Session API.
-- [Mani Ratan Singh — Personal Website](https://maniratansingh.com): This website: a quiet, readable personal home for work, photography and contact. It is built with Next.js, React and the May UI design system, with a restrained Liquid Glass layer, a theme that switches with a circular reveal, and a little robot companion living in the header.
+- [Mani Ratan Singh — Personal Website](https://maniratansingh.com): This website: a quiet, readable personal home for work, 136 original photographs in eight collections and contact. Built with Next.js, React and the May UI design system, with a restrained neutral Liquid Glass layer, a theme that switches with a circular reveal, a universal photo lightbox that walks all 136 photos and loops, and a little robot companion living in the header.
 - [mrps.in — The Technical Lab](https://mrps.in): My open engineering workbench at mrps.in — homelab notes, hardware write-ups, photography archives and project pages. Built with plain HTML and CSS, a small Pandoc pipeline and Cloudflare Pages, with parallel files made for humans and machines.
 - [ESP8266 Smart LED Matrix Clock](https://github.com/maniratansingh/wificlock): A feature-rich smart clock built on an ESP8266 NodeMCU driving a MAX7219 LED matrix. It keeps IST time over NTP, shows morning weather from Open-Meteo, scrolls birthday and holiday greetings, and exposes a mobile web dashboard for messages and settings.
 - [RP2040 OLED Macropad](https://mrps.in/projects/rp2040-oled-macropad/): A 16-key USB macro pad built with CircuitPython on a Raspberry Pi Pico W, a 128×64 SSD1306 OLED, a rotary encoder and an embedded Wi-Fi web UI. It handles macOS shortcuts, media controls and remote browser commands, with a stability-hardened branch that keeps everything responsive under rapid input.

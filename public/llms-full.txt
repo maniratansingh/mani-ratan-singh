@@ -15,6 +15,20 @@ His work lives between code, optics, and physical hardware—ranging from high-c
 
 ---
 
+## This Website — Architecture, Photos & Delivery
+- Branch: `testing` is the active development line and the source of every recent live release; `main` is the older production line.
+- Stack: Next.js 16.4 App Router with static export (`output: "export"`, webpack builds), React 19.3, TypeScript 7.0, May UI (`@adit_firdaus/may-ui`, linked from the sibling `../may-ui` package) plus custom CSS in `app/globals.css`; icons from react-icons plus a hand-drawn SVG set for the mobile tab bar.
+- Hosting: Cloudflare Workers Static Assets (`wrangler.jsonc` → `./out`), deployed with `npx wrangler deploy`; canonical domain https://maniratansingh.com.
+- Pages: `/` (Live Lock Screen hero with a featured photograph, live Ayodhya IST clock and daypart chip; four featured projects; three photo previews; contact), `/work` (18 public GitHub projects synced 27 December 2026, five categories, adaptive Sheet dialogs, `?project=<id>` deep links), `/gallery` (136 photographs in eight collections, filter chips, `?photo=<id>` deep links), `/about`, `/connect` (copy email, mailto, vCard download, social links), `/vault` (opens directly with a calm placeholder until private links and access control are enabled).
+- Shell: floating glass header capsule with avatar, inline nav on desktop, a small reactive robot companion and an icon-only moon/sun theme toggle; four-item 64 px bottom tab bar on phones that folds to icons while scrolling; reading-progress hairline; ⌘K / Ctrl-K command palette (pages, projects, photos, theme, email); installable PWA manifest; strict security and cache headers in `public/_headers`.
+- Themes: light `#f5f5f7` / white surfaces / black pills, dark `#000000` / `#1c1c1e` surfaces; no gradients or coloured glows. The theme follows the OS on a first visit, saves a pinned choice in `localStorage` (`mrps.theme`), reveals with a circular View Transition, and keeps `color-scheme` and `theme-color` in sync so browser chrome matches.
+- Photos: 136 originals (26.04 MB) were encoded to AVIF only — 390 files, 11.36 MB on disk (56% smaller): 136 × 480w (1.30 MB), 118 × 800w (3.20 MB), and 136 master/native variants (6.86 MB: 51 × 1280w, 60 × 1080w, 25 small originals). There is no JPEG fallback (`/og.jpg` stays JPEG as the 1200×630 social card). Titles derive from the original filenames; no location, year or EXIF is invented. Pipeline: `npm run photos:build -- ../cdn_images_by_category` (`scripts/build-photos.mjs`, sharp) writes `public/photography/<collection>/<slug>-<width>.avif`, `config/gallery.generated.ts` and `public/og.jpg`.
+- Gallery behaviour: nine filter chips (All + eight collections); All shows eight titled grids. Cards are lazy-loaded responsive AVIF `<img srcset sizes>` elements that are always visible (no scroll-reveal hiding). The lightbox is universal: opening any photo, from any chip, starts at that photo's position in the 136-photo library, and Previous/Next, keyboard arrows or swipes walk photos 1 → 136 in collection order — crossing collections and wrapping 136 → 1.
+- Build footprint: `out/` is 484 files, ~14.4 MB. Photos are 390 files / 11.36 MB (79.1%); everything else is 94 files / ~3.0 MB (20.9%): Next.js JS+CSS ~1.28 MB, 8 HTML pages ~1.08 MB, RSC payloads ~0.45 MB, static assets ~0.17 MB (`og.jpg` 112.8 KB, icons, author portraits), llms docs ~0.05 MB.
+- Limits: Cloudflare Workers Free allows 20,000 static-asset files per Worker version and 25 MiB per file (Workers Paid: 100,000 files); 484 files is 2.4% of the Free limit, and roughly 6,800 more photos fit at ~2.87 files per photo. Static asset requests are free and unlimited. GitHub: warning above 50 MiB per file, hard block above 100 MiB, 25 MiB for browser uploads, 2 GB per push, repositories ideally under 1 GB (strongly under 5 GB); the repository is ~7 MB. Originals never live in Git.
+
+---
+
 ## Complete Project Catalog
 
 _All 18 public repositories from github.com/maniratansingh (synced 27 December 2026)._
@@ -276,7 +290,7 @@ _All 18 public repositories from github.com/maniratansingh (synced 27 December 2
 
 ## Photographic Monograph & Visual Aesthetics
 - Library: 136 photographs in eight collections — Astrophotography & Night Sky (4), Light Painting & Long Exposure (12), Architecture & Heritage (17), Macro, Nature & Wildlife (25), Water, Reflections & High Speed (13), Street, Documentary & Culture (17), Landscapes, Sunsets & Skies (31), Creative, Abstract & Still Life (17).
-- Delivery: AVIF only (480w / 800w / up to 1280w) — the smallest modern photo format, supported by every current browser; 26 MB of originals become 11.4 MB across 390 files (56% smaller).
+- Delivery: AVIF only (480w / 800w / up to 1280w) — the smallest modern photo format, supported by every current browser; 26 MB of originals become 11.4 MB across 390 files (56% smaller), 11.36 MB of the 14.4 MB built site.
 - Disciplines: Long-exposure light trails, nocturnal architecture, astrophotography, macro nature, high-speed water, street documentary, landscapes and abstract still life.
 - Visual Archive: https://maniratansingh.com/gallery (full public gallery of 136 photographs, filterable by collection; once a photo is opened, Next/Previous, arrow keys or swipes walk all 136 photographs 1 → 136 across every collection and loop back to 1, regardless of the active filter) and https://mrps.in/photos/
 - Instagram: https://www.instagram.com/maniratanpratapsingh/
