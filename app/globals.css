@@ -1785,8 +1785,8 @@ a {
   align-items: center;
   justify-content: flex-end;
   flex: 0 0 auto;
-  width: 58px;
-  height: 38px;
+  width: 62px;
+  height: 40px;
 }
 
 .mrps-bot {
@@ -1800,9 +1800,9 @@ a {
   flex-direction: row-reverse;
   align-items: center;
   justify-content: center;
-  min-width: 58px;
-  height: 38px;
-  padding: 0 15px;
+  min-width: 62px;
+  height: 40px;
+  padding: 0 16px;
   border: 0;
   border-radius: 999px;
   background: #18181b;
@@ -1930,6 +1930,8 @@ a {
   height: 25px;
   pointer-events: none;
   transform-origin: 50% 60%;
+  /* A touch larger than its layout box — more face to read, no reflow. */
+  scale: 1.06;
   translate: calc(var(--bot-x, 0) * 1.1px) calc(var(--bot-y, 0) * 0.9px);
   transition:
     transform 320ms var(--may-spring-snappy),
@@ -2244,14 +2246,29 @@ a {
 }
 
 .mrps-bot[data-say="true"] .mrps-bot__say {
-  max-width: 9rem;
+  max-width: 11rem;
   margin-inline-end: 8px;
   opacity: 1;
 }
 
-/* ---------- tablet & phone: the capsule swaps face ↔ one tiny word ---------- */
+/* ---------- compact speech: one tiny word joins the face ----------
+ * Compact zones are phones (≤640px) and the narrow desktop band where the
+ * inline nav shares the header (900–1059px). Tablets 641–899px and desktops
+ * ≥1060px keep the full face + phrase banner inside the capsule. */
 
-@media (max-width: 1099px) {
+@media (max-width: 640px), (min-width: 900px) and (max-width: 1059px) {
+  .mrps-bot[data-say="true"] .mrps-bot__say {
+    max-width: 5.5rem;
+    margin-inline-end: 6px;
+    opacity: 1;
+    /* Type-on reveal: the word unclips as the capsule widens, no "…" flicker. */
+    text-overflow: clip;
+  }
+}
+
+/* Tiny phones (<360px): not enough room for the face and a word side by side,
+ * so the word stands in for the face inside the same capsule. */
+@media (max-width: 359px) {
   .mrps-bot[data-say="true"] .mrps-bot__face {
     position: absolute;
     opacity: 0;
@@ -2259,24 +2276,24 @@ a {
   }
 
   .mrps-bot[data-say="true"] .mrps-bot__say {
-    max-width: 5.5rem;
     margin-inline-end: 0;
-    opacity: 1;
-    /* Type-on reveal: the word unclips as the capsule widens, no "…" flicker. */
-    text-overflow: clip;
+  }
+
+  .mrps-bot[data-say="true"] {
+    padding-inline: 6px;
   }
 }
 
 @media (max-width: 640px) {
   .mrps-bot-anchor {
-    width: 48px;
-    height: 32px;
+    width: 54px;
+    height: 36px;
   }
 
   .mrps-bot {
-    min-width: 48px;
-    height: 32px;
-    padding: 0 12px;
+    min-width: 54px;
+    height: 36px;
+    padding: 0 11px;
   }
 
   .mrps-bot__face {
@@ -2342,26 +2359,22 @@ a {
     letter-spacing: 0.01em;
   }
 
-  .mrps-bot[data-say="true"] {
-    padding-inline: 10px;
-  }
-
   .mrps-bot[data-say="true"] .mrps-bot__say {
     max-width: 5.25rem;
-    margin-inline-end: 0;
+    margin-inline-end: 5px;
   }
 }
 
 @media (max-width: 380px) {
   .mrps-bot-anchor {
-    width: 36px;
-    height: 28px;
+    width: 40px;
+    height: 30px;
   }
 
   .mrps-bot {
-    min-width: 36px;
-    height: 28px;
-    padding: 0 9px;
+    min-width: 40px;
+    height: 30px;
+    padding: 0 8px;
   }
 
   .mrps-bot__face {
@@ -2439,13 +2452,9 @@ a {
     right: -2px;
   }
 
-  .mrps-bot[data-say="true"] {
-    padding-inline: 6px;
-  }
-
   .mrps-bot[data-say="true"] .mrps-bot__say {
-    max-width: 4.9rem;
-    margin-inline-end: 0;
+    max-width: 4.6rem;
+    margin-inline-end: 4px;
     font-size: 0.625rem;
     letter-spacing: 0;
   }

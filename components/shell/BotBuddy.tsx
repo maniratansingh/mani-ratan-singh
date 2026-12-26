@@ -127,8 +127,10 @@ function usePrefersReducedMotion() {
  *   sleepy, and flash on their own when idle.
  * - Light "day face": ink capsule, oval eyes, honey cheeks. Dark "night face":
  *   graphite capsule, round moon eyes, silver cheeks, sleeps sooner and deeper.
- * - Wide screens (≥1100px) show the face plus a short phrase inside the capsule;
- *   narrower screens swap the face for one tiny word so nothing ever collides.
+ * - Tablets (641–899px) and desktops (≥1060px) show the face plus a short
+ *   phrase inside the capsule. Phones and the 900–1059px nav band use a tiny
+ *   word — beside the face from 360px up, and as a stand-in for the face on
+ *   tiny screens (<360px) so nothing ever collides.
  * - Random phrases (never the same twice in a row), random poke reactions,
  *   and a gentle boredom cycle: it looks around, gets sleepy, dozes, wakes up
  *   with a little "Oh! Hi!" when you come back, or nudges you with a tiny word.
@@ -169,7 +171,10 @@ export function BotBuddy() {
   React.useEffect(() => {
     mountedAtRef.current = Date.now();
     lastActivityRef.current = Date.now();
-    const mq = window.matchMedia("(max-width: 1099px)");
+    // Compact speech (short word beside the face): phones and the narrow
+    // desktop band where the inline nav shares the header. Tablets (641–899)
+    // and wide desktops (≥1060) have room for the full face + phrase banner.
+    const mq = window.matchMedia("(max-width: 640px), (min-width: 900px) and (max-width: 1059px)");
     const update = () => setCompact(mq.matches);
     update();
     mq.addEventListener("change", update);
