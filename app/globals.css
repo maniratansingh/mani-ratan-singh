@@ -390,40 +390,32 @@ a {
   white-space: nowrap;
 }
 
-/* Narrow phones: 15px name so the header stays airy, and on the very
-   smallest screens the name stacks neatly on two lines ("Mani Ratan" /
-   "Singh") so it never slides underneath the robot capsule. */
+/* With the theme toggle reduced to one round icon pill, the full name fits on
+   one line on every common phone — 15px under 400px and 14px on the tiniest
+   screens keeps plenty of air beside the robot capsule. */
 @media (max-width: 400px) {
   .mrps-brand__text .may-text {
     font-size: 0.9375rem;
   }
 }
 
-@media (max-width: 365px) {
+@media (max-width: 340px) {
   .mrps-brand {
     gap: 6px;
   }
 
-  .mrps-brand__text {
-    flex-shrink: 0;
-  }
-
   .mrps-brand__text .may-text {
     font-size: 0.875rem;
-    line-height: 1.12;
-  }
-
-  .mrps-brand__last {
-    display: block;
   }
 
   .mrps-header__inner {
     gap: 8px;
   }
+}
 
-  .mrps-header__actions > .may-button {
-    padding-inline: 12px;
-  }
+.mrps-theme-toggle .may-icon-button__glyph > svg {
+  width: 1.3rem;
+  height: 1.3rem;
 }
 
 .mrps-nav {
@@ -568,7 +560,7 @@ a {
 @media (max-width: 899px) {
   .mrps-footer {
     padding-block-end: calc(
-      var(--may-tabbar-h, 3.25rem) + 0.375rem + var(--may-inset-bottom, 0px) + var(--may-space-8)
+      var(--may-tabbar-h, 3.25rem) + 0.75rem + var(--may-inset-bottom, 0px) + var(--may-space-8)
     );
   }
 }
@@ -1687,7 +1679,11 @@ a {
    centre. Equal-width slots, a constant capsule width and a taller pill mean
    nothing shifts when labels fold away and every tab has the same hit area. */
 .mrps-tabbar {
-  --may-tabbar-h: 3.625rem;
+  --may-tabbar-h: 4rem;
+}
+
+.mrps-tabbar .may-tab-bar {
+  --may-tab-bar-icon: 1.875rem;
 }
 
 .mrps-tabbar .may-tab-bar[data-fixed="true"] {
@@ -1700,7 +1696,7 @@ a {
     rgba(255, 255, 255, 0.34) 0%,
     rgba(255, 255, 255, 0) 55%
   );
-  width: min(100%, 21rem);
+  width: min(100%, 22rem);
   padding-inline: var(--may-space-2);
   transition: box-shadow 560ms var(--may-spring-smooth);
 }
@@ -1718,6 +1714,27 @@ a {
   min-width: 0;
   padding-inline: 6px;
   gap: var(--may-space-1);
+}
+
+/* Quiet inactive tabs, full-strength ink on the active one (May's active rule
+   still wins because this one excludes it). The four hand-drawn glyphs share
+   one 24px grid, one stroke weight and one optical box, so no icon looks
+   bigger, bolder or higher than its neighbours. */
+.mrps-tabbar .may-tab-bar__item:not([aria-current="page"]) {
+  color: var(--may-color-text-tertiary);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mrps-tabbar .may-tab-bar__item:not([aria-current="page"]):hover {
+    color: var(--may-color-text);
+  }
+}
+
+.mrps-tabbar .may-tab-bar__icon > svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
 }
 
 .mrps-root .mrps-tabbar .may-tab-bar__label {

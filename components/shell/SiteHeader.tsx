@@ -47,8 +47,7 @@ export function SiteHeader() {
           <Avatar src="/author-128.webp" name="Mani Ratan Singh" alt="" size="sm" />
           <span className="mrps-brand__text">
             <Text as="span" variant="subheadline" weight="semibold">
-              <span className="mrps-brand__first">Mani Ratan</span>{" "}
-              <span className="mrps-brand__last">Singh</span>
+              Mani Ratan Singh
             </Text>
           </span>
         </NextLink>

@@ -2,19 +2,22 @@
 
 import * as React from "react";
 import { flushSync } from "react-dom";
-import { Button } from "@adit_firdaus/may-ui";
+import { IconButton } from "@adit_firdaus/may-ui";
 import { IoMoonOutline, IoSunnyOutline } from "react-icons/io5";
 import { useThemeMode } from "@/components/providers/AppProviders";
 import { tapFeedback } from "@/lib/haptics";
 
 /**
- * One clearly labelled button: says "Dark" in light mode and "Light" in dark mode.
+ * One round pill with just the moon (light mode) or sun (dark mode) — the icon
+ * shows what tapping will switch to. No words, so the header robot gets the
+ * breathing room; the action is still named for screen readers via aria-label.
  * Where the View Transitions API exists, the new theme opens as a soft circular
  * reveal from the button itself, like switching the lights in a room.
  */
 export function ThemeToggle() {
   const { mode, toggleMode } = useThemeMode();
   const next = mode === "dark" ? "light" : "dark";
+  const label = `Switch to ${next} mode`;
 
   const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
     tapFeedback(8);
@@ -68,17 +71,16 @@ export function ThemeToggle() {
   };
 
   return (
-    <Button
+    <IconButton
       variant="gray"
       size="md"
-      pill
+      round
       onClick={handleClick}
-      aria-label={`Switch to ${next} mode`}
-      leadingIcon={
-        mode === "dark" ? <IoSunnyOutline aria-hidden /> : <IoMoonOutline aria-hidden />
-      }
+      aria-label={label}
+      title={label}
+      className="mrps-theme-toggle"
     >
-      {mode === "dark" ? "Light" : "Dark"}
-    </Button>
+      {mode === "dark" ? <IoSunnyOutline aria-hidden /> : <IoMoonOutline aria-hidden />}
+    </IconButton>
   );
 }
