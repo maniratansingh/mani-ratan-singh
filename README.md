@@ -40,7 +40,7 @@ Built with a commitment to **out-of-distribution craft**, it rejects generic tem
 
 1. **Authentic Liquid Glass Materiality**: Multi-stop radial specular sheens, dual-lobe crescent rim lighting (`--lg-rim`), and optical refraction derived directly from authentic Apple VisionOS and `jellyfin-liquid-glass` specifications.
 2. **Interactive 3D WebGL Monolith**: Real-time procedural Torus Knot with physical momentum inertia, 3 optical shader modes (Wireframe Lattice, Prism Caustics, Obsidian Glass), and zero-friction mobile touch physics.
-3. **Photographic Monograph & Public Gallery**: High-fidelity plates captured with nocturnal long-exposure techniques. The home page presents selected work; the dedicated [`/gallery`](https://maniratansingh.com/gallery) route provides a filterable public archive with a swipe/keyboard lightbox, EXIF metadata, and mobile-first browsing.
+3. **Photographic Monograph & Public Gallery**: 136 real photographs in eight collections — astrophotography, light painting, architecture, macro & nature, water & reflections, street & culture, landscapes, and abstract still life. The home page presents four favourites; the dedicated [`/gallery`](https://maniratansingh.com/gallery) route has collection filter chips, lazy-loaded AVIF-only photos, and a swipe/keyboard/zoom lightbox.
 4. **Engineering Workbench**: Curated real-world systems, including rural public healthcare digital infrastructure in Purvanchal (India) and browser-based Web Audio turntable synthesis.
 5. **Encrypted Node Vault**: Client-side AES-256-GCM gateway (`/vault`). The subdomain list is stored as ciphertext (PBKDF2-SHA256 key derivation) and is only decrypted in the browser after the passcode is entered.
 6. **Machine-First Directives**: Native `llms.txt`, `llms-full.txt`, and Schema.org `@graph` metadata for autonomous AI agents and modern search engine indexing.
@@ -132,7 +132,8 @@ The visual language is defined in `styles/tokens.css` and `styles/glass.css`:
 │   └── vault/                        # VaultPortal client authentication
 ├── config/
 │   ├── content.ts                    # Editorial copy & section data
-│   ├── gallery.ts                    # Public photo catalogue (single source of truth)
+│   ├── gallery.ts                    # Photo helpers, categories & AVIF srcset builders
+│   ├── gallery.generated.ts          # Auto-generated manifest (136 photos, run `npm run photos:build`)
 │   ├── projects.ts                   # Structured engineering ledger
 │   ├── site.ts                       # Metadata, navigation & canonical links
 │   └── vault.ts                      # AES-256-GCM encrypted homelab vault payload
@@ -142,8 +143,9 @@ The visual language is defined in `styles/tokens.css` and `styles/glass.css`:
 │   ├── og.jpg                        # 1200×630 social sharing card
 │   ├── llms.txt                      # High-density markdown for AI agents
 │   ├── llms-full.txt                 # Complete machine context archive
-│   └── photography/                  # Responsive WebP photographic plates
+│   └── photography/                  # AVIF-only photo library (480/800/≤1280) by collection
 ├── scripts/
+│   ├── build-photos.mjs              # Photo pipeline: originals → AVIF + manifest + og.jpg
 │   └── vault-crypto.mjs              # Encrypt/decrypt the vault link list
 ├── styles/
 │   ├── glass.css                     # Liquid Glass surface & pill classes
@@ -228,21 +230,45 @@ npm start        # serves ./out on http://localhost:3000
 
 ### Adding Photos to the Gallery
 
-The public gallery is driven by [`config/gallery.ts`](config/gallery.ts). To add a photo:
+The public gallery is built from original JPGs by one reproducible script:
 
-1. Export two WebP files into `public/photography/`:
+```bash
+# originals live outside the repo, sorted into category folders
+npm run photos:build -- ../cdn_images_by_category
+```
 
-   ```bash
-   cwebp -q 80 source.jpg -resize 1280 0 -o public/photography/my-photo-1280.webp
-   cwebp -q 80 source.jpg -resize 640 0  -o public/photography/my-photo-640.webp
-   ```
+`scripts/build-photos.mjs` (Node + `sharp`) reads each category folder listed at
+the top of the script, encodes every photo and writes:
 
-2. Add one entry to `galleryPhotos` with the 1280 master as `src`, accurate
-   `width`/`height`, descriptive `alt` text, and tags.
-3. Set `featured: true` only if it should also appear on the home page.
+- **AVIF** — the one and only photo format (best compression; Chrome/Edge 85+,
+  Firefox 93+, Safari 16.1+, iOS/Android 16.1+): `480w`, `800w`, and the
+  largest variant up to `1280w`;
+- `config/gallery.generated.ts` — the typed manifest that
+  [`config/gallery.ts`](config/gallery.ts) turns into categories, `srcset`
+  helpers and the home-page selection;
+- `public/og.jpg` — the social share card, kept as JPEG because link-preview
+  platforms do not accept AVIF.
 
-The grid, filters, sitemap, structured data, and lightbox pick the new photo up
-automatically. No component changes are required.
+Each photo renders as one responsive `<img srcset="…avif …w" sizes="…">`
+through `components/gallery/PhotoPicture.tsx`, with width/height attributes and
+lazy loading. There is **no JPEG fallback**: storing a second copy of every
+photo cost 6.3 MB of build weight that modern browsers never requested, so
+browsers too old to decode AVIF simply show the alt text. Adding photos to a
+category folder and re-running the script updates the grid, chips, structured
+data, search and lightbox automatically. The featured four (hero + home preview)
+are listed in `FEATURED` at the top of the script; titles come from the filenames.
+
+The gallery's lightbox is always the whole library, whichever chip is active:
+clicking any photo (from All or from a single collection chip) starts at that
+photo's place in the 136-photo order, and Previous / Next, keyboard arrows or
+swipes walk photo 1 → 136 in collection order — crossing from each collection
+into the next — then loop back to 1. The filter chips only narrow the grid;
+the counter ("Photo 5 of 136") and the sheet's collection label follow along.
+
+For the current library: **136 originals (26.0 MB) → 390 AVIF files, 11.4 MB on
+disk (56% smaller), 390 files total**. The gallery's first screen loads only
+about five or thirteen lazy photos (39–142 KB); an average 480w card is ~10 KB,
+an 800w card ~28 KB, and a 1280w lightbox master ~67 KB (largest file 157 KB).
 
 ### Updating the Vault
 

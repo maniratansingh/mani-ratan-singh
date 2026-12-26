@@ -8,7 +8,8 @@
     "build": "next build --webpack",
     "start": "serve out",
     "typecheck": "tsc --noEmit",
-    "deploy": "wrangler deploy"
+    "deploy": "wrangler deploy",
+    "photos:build": "node scripts/build-photos.mjs"
   },
   "keywords": [
     "mani-ratan-singh",
@@ -35,6 +36,7 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "serve": "^14.2.7",
+    "sharp": "^0.35.5",
     "typescript": "^7.0.2",
     "wrangler": "^4.158.0"
   }

@@ -1,10 +1,14 @@
 import type { Metadata } from "next";
 import { GallerySection } from "@/components/gallery/GallerySection";
-import { galleryPhotos } from "@/config/gallery";
+import {
+  galleryCategories,
+  galleryPhotos,
+  galleryTotal,
+  photoLargestSrc,
+} from "@/config/gallery";
 import { siteConfig } from "@/config/site";
 
-const description =
-  "A growing public photographic gallery by Mani Ratan Singh — long exposures, architecture, night skies, and quiet observations after dark.";
+const description = `Photographs by Mani Ratan Singh — ${galleryTotal} frames in ${galleryCategories.length} collections: astrophotography and night skies, light painting and long exposures, architecture and heritage, macro and nature, water and high-speed drops, street and documentary, landscapes and sunsets, plus abstract and still life.`;
 
 export const metadata: Metadata = {
   title: "Photos",
@@ -42,7 +46,7 @@ export default function GalleryPage() {
     name: "Gallery — Mani Ratan Singh",
     description,
     url: `${siteConfig.url}/gallery`,
-    image: galleryPhotos.map((photo) => `${siteConfig.url}${photo.src}`),
+    image: galleryPhotos.map((photo) => `${siteConfig.url}${photoLargestSrc(photo)}`),
     author: {
       "@type": "Person",
       name: siteConfig.name,

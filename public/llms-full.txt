@@ -275,7 +275,8 @@ _All 18 public repositories from github.com/maniratansingh (synced 27 December 2
 ---
 
 ## Photographic Monograph & Visual Aesthetics
-- Equipment: 24mm Prime lenses, Sony Alpha full-frame systems, mechanical tripod mounts.
-- Disciplines: Long-exposure light trails, nocturnal architectural geometry, monochrome mist contrast.
-- Visual Archive: https://maniratansingh.com/gallery (full public gallery) and https://mrps.in/photos/
+- Library: 136 photographs in eight collections — Astrophotography & Night Sky (4), Light Painting & Long Exposure (12), Architecture & Heritage (17), Macro, Nature & Wildlife (25), Water, Reflections & High Speed (13), Street, Documentary & Culture (17), Landscapes, Sunsets & Skies (31), Creative, Abstract & Still Life (17).
+- Delivery: AVIF only (480w / 800w / up to 1280w) — the smallest modern photo format, supported by every current browser; 26 MB of originals become 11.4 MB across 390 files (56% smaller).
+- Disciplines: Long-exposure light trails, nocturnal architecture, astrophotography, macro nature, high-speed water, street documentary, landscapes and abstract still life.
+- Visual Archive: https://maniratansingh.com/gallery (full public gallery of 136 photographs, filterable by collection; once a photo is opened, Next/Previous, arrow keys or swipes walk all 136 photographs 1 → 136 across every collection and loop back to 1, regardless of the active filter) and https://mrps.in/photos/
 - Instagram: https://www.instagram.com/maniratanpratapsingh/

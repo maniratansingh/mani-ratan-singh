@@ -1,13 +1,13 @@
 "use client";
 
 import * as React from "react";
-import { gallerySrcSet, type GalleryPhoto } from "@/config/gallery";
+import { type GalleryPhoto } from "@/config/gallery";
+import { PhotoPicture } from "@/components/gallery/PhotoPicture";
 import {
   Button,
   DescriptionItem,
   Descriptions,
   Sheet,
-  Tag,
   Text,
   toast,
 } from "@adit_firdaus/may-ui";
@@ -85,7 +85,7 @@ export function PhotoLightbox({ photos, index, onClose, onIndexChange }: PhotoLi
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [open, step]);
 
-  // Let the header robot narrate which photo is open ("Photo 2 of 4").
+  // Let the header robot narrate which photo is open ("Photo 2 of 31").
   React.useEffect(() => {
     if (!photo) return;
     window.dispatchEvent(
@@ -208,7 +208,7 @@ export function PhotoLightbox({ photos, index, onClose, onIndexChange }: PhotoLi
       onClose={onClose}
       size="lg"
       title={photo?.title}
-      description={photo ? `${photo.location} · ${photo.year}` : undefined}
+      description={photo?.categoryLabel}
       footer={
         photo ? (
           <div className="mrps-lightbox__footer">
@@ -276,18 +276,13 @@ export function PhotoLightbox({ photos, index, onClose, onIndexChange }: PhotoLi
             data-zoomed={zoom ? "true" : undefined}
             onDoubleClick={handleDoubleClick}
           >
-            <img
+            <PhotoPicture
               key={photo.id}
-              className="mrps-lightbox__img"
-              src={photo.src}
-              srcSet={gallerySrcSet(photo.src)}
+              photo={photo}
               sizes="(max-width: 1024px) 100vw, 1024px"
-              alt={photo.alt}
-              width={photo.width}
-              height={photo.height}
-              decoding="async"
-              draggable={false}
-              style={
+              loading="eager"
+              imgClassName="mrps-lightbox__img"
+              imgStyle={
                 zoom
                   ? {
                       transform: `scale(${ZOOM_SCALE})`,
@@ -310,9 +305,6 @@ export function PhotoLightbox({ photos, index, onClose, onIndexChange }: PhotoLi
             <span className="mrps-lightbox__hint-fine">Double-click the photo to zoom in</span>
             <span className="mrps-lightbox__hint-touch">Double-tap the photo to zoom in</span>
           </Text>
-          <Text variant="body" tone="secondary">
-            {photo.subtitle}
-          </Text>
           {photo.exif ? (
             <Descriptions header="Camera details" columns={2}>
               <DescriptionItem label="Lens" value={photo.exif.lens} />
@@ -321,13 +313,6 @@ export function PhotoLightbox({ photos, index, onClose, onIndexChange }: PhotoLi
               <DescriptionItem label="ISO" value={photo.exif.iso} />
             </Descriptions>
           ) : null}
-          <div className="mrps-wrap-row">
-            {photo.tags.map((tag) => (
-              <Tag key={tag} size="sm">
-                {tag}
-              </Tag>
-            ))}
-          </div>
         </div>
       ) : null}
     </Sheet>

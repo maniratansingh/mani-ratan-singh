@@ -4,7 +4,8 @@ import * as React from "react";
 import NextLink from "next/link";
 import { Button, Card, Heading, Text } from "@adit_firdaus/may-ui";
 import { IoArrowForward } from "react-icons/io5";
-import { featuredPhotos, gallerySrcSet } from "@/config/gallery";
+import { featuredPhotos } from "@/config/gallery";
+import { PhotoPicture } from "@/components/gallery/PhotoPicture";
 import { PhotoLightbox } from "@/components/gallery/PhotoLightbox";
 import { Reveal } from "@/components/motion/Reveal";
 import { tapFeedback } from "@/lib/haptics";
@@ -28,7 +29,7 @@ export function PhotographyPreview() {
               className="mrps-lead"
               style={{ marginTop: "var(--may-space-2)" }}
             >
-              Mostly night skies, long exposures, and quiet places. Tap a photo to see it bigger.
+              A few favourites from the collection. Tap a photo to see it bigger.
             </Text>
           </div>
           <div className="mrps-section-head__actions">
@@ -56,16 +57,10 @@ export function PhotographyPreview() {
                     }}
                     aria-label={`Open photo: ${photo.title}`}
                   >
-                    <img
-                      className="mrps-photo-card__img"
-                      src={photo.src}
-                      srcSet={gallerySrcSet(photo.src)}
+                    <PhotoPicture
+                      photo={photo}
                       sizes="(max-width: 820px) 100vw, 360px"
-                      width={photo.width}
-                      height={photo.height}
-                      alt={photo.alt}
-                      loading="lazy"
-                      decoding="async"
+                      imgClassName="mrps-photo-card__img"
                     />
                   </button>
                 </Card>
@@ -75,7 +70,7 @@ export function PhotographyPreview() {
                     {photo.title}
                   </Heading>
                   <Text variant="footnote" tone="secondary">
-                    {photo.location} · {photo.year}
+                    {photo.categoryLabel}
                   </Text>
                 </figcaption>
               </figure>

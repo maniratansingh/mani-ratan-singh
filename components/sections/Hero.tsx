@@ -2,7 +2,8 @@ import NextLink from "next/link";
 import { Button, Card, Heading, IconTile, Text } from "@adit_firdaus/may-ui";
 import { IoArrowForward, IoCameraOutline, IoMailOutline } from "react-icons/io5";
 import { siteContent } from "@/config/content";
-import { featuredPhotos, gallerySrcSet } from "@/config/gallery";
+import { featuredPhotos } from "@/config/gallery";
+import { PhotoPicture } from "@/components/gallery/PhotoPicture";
 import { LiveLock } from "@/components/home/LiveLock";
 import { LiquidFrame } from "@/components/motion/LiquidFrame";
 import { ScrollHint } from "@/components/home/ScrollHint";
@@ -55,14 +56,11 @@ export function Hero() {
                 className="mrps-hero__plate-media"
                 aria-label={`Open photos — ${plate.title}`}
               >
-                <img
-                  src={plate.src}
-                  srcSet={gallerySrcSet(plate.src)}
+                <PhotoPicture
+                  photo={plate}
                   sizes="(max-width: 900px) 100vw, 1100px"
-                  width={plate.width}
-                  height={plate.height}
-                  alt={plate.alt}
-                  decoding="async"
+                  loading="eager"
+                  fetchPriority="high"
                 />
               </NextLink>
               <LiveLock />
@@ -78,7 +76,7 @@ export function Hero() {
                     {plate.title}
                   </Text>
                   <Text variant="caption-1" tone="secondary">
-                    {plate.location} · {plate.year}
+                    {plate.categoryLabel}
                   </Text>
                 </div>
               </div>

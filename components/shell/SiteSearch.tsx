@@ -94,8 +94,8 @@ export function SiteSearch({ open, onOpenChange }: SiteSearchProps) {
         items: galleryPhotos.map((photo) => ({
           id: `photo-${photo.id}`,
           label: photo.title,
-          hint: `${photo.location} · ${photo.year}`,
-          keywords: photo.tags,
+          hint: photo.categoryLabel,
+          keywords: [photo.categoryLabel, "Photography"],
           icon: <IoImagesOutline aria-hidden />,
           onSelect: () => go(`/gallery?photo=${photo.id}`),
         })),
