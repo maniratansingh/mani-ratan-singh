@@ -1,43 +1,71 @@
-# Design System: High-Contrast Luxury Editorial & Liquid Glass
+# Design System: May UI × Liquid Glass (clean, neutral, mobile-first)
 
-<!-- impeccable:design-schema 1 -->
+## Direction
+A quiet personal website for family, friends and anyone who opens the link. Built with **May UI** (`@adit_firdaus/may-ui`) for every component, a **Liquid Glass** touch on floating chrome, and a strictly neutral Apple palette. Nothing decorative competes with the content: no coloured glows, no gradients behind text, no grain, no serif flourishes, no tiny uppercase labels.
 
-## Design Direction & Materiality
-A high-contrast luxury editorial experience combining Swiss typographic discipline, Italian editorial serif contrast, and Apple Liquid Glass optical materiality. Eliminates generic card grids in favor of asymmetrical magazine monograph spreads, architectural ledgers, and interactive laboratory exhibits.
+## First principles
+- **Mobile first.** Single column, large readable type (18px body, 48–56px targets), big pill buttons, and a floating four-item Liquid Glass tab bar (Home · Work · Photos · Vault) that folds to icons while scrolling down, expands on scroll up, and scrolls to top when the active tab is tapped. Desktop only adds a simple inline nav in the same glass capsule.
+- **Live Lock Screen hero.** The lead photograph behaves like an iPhone Lock Screen: slow breathing zoom, a real-time Ayodhya clock (HH:MM IST), a glass chip with the date and daypart ("Sat 26 Dec · Night in Ayodhya"), and — on desktop pointers — a gentle visionOS-style tilt with a specular glare that follows the mouse. Under reduced motion it is completely still.
+- **Easy to understand.** Plain words and few choices: Home has two buttons ("See my work", "Contact me"), a short work list, three photos, and one contact card.
+- **Clean both ways.** Light is `#f5f5f7` with white surfaces and black primary pills; dark is pure black with `#1c1c1e` surfaces and white primary pills. No blue or purple cast in either mode.
 
-## Palette & Surface Strategy
-- **Canvas (Light-First Default):** `#FAFAF7` (warm architectural fine-art alabaster).
-- **Canvas (Dark Secondary):** `#08090C` (deep velvet obsidian).
-- **Ink / Primary Text:** `#08080A` (ultra-sharp jet black in light) / `#F8F9FA` (pristine starlight in dark).
-- **Secondary Text:** `#363A42` (deep legible charcoal in light) / `#A0A6B2` (muted silver in dark).
-- **Tertiary Text:** `#6C727E` (architectural metadata & technical coordinate gray).
-- **Accents:**
-  - Champagne Gold: `#B89355` (deep warm Italian gold) / `#DFC085` (dark mode luminous gold).
-  - Titanium Silver: `#6B7C93` (specular rim).
+## Tokens (`.mrps-root`)
+| Role | Light | Dark |
+|---|---|---|
+| Page background | `#f5f5f7` | `#000000` |
+| Surface (cards, lists) | `#ffffff` | `#1c1c1e` |
+| Nested surface | `#f2f2f5` | `#2c2c2e` |
+| Primary ink | `#1d1d1f` | `#f5f5f7` |
+| Secondary ink | `#6e6e73` | `#a1a1a6` |
+| Tertiary ink | `#86868b` | `#8e8e93` |
+| Separator | `rgba(0,0,0,.08)` | `rgba(255,255,255,.10)` |
+| Primary fill / on-primary | `#1d1d1f` / `#fff` | `#f5f5f7` / `#111113` |
+| Glass (header, tab bar, overlays) | `rgba(255,255,255,.86)` + blur | `rgba(28,28,30,.86)` + blur |
 
-## Liquid Glass Physical Layers
-1. **Light Transmission Gradient:** `linear-gradient(135deg, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0.52) 50%, rgba(255,255,255,0.32) 100%)`.
-2. **VisionOS Saturation Boost:** `backdrop-filter: blur(32px) saturate(190%) brightness(102%)`.
-3. **Beveled Specular Rims:** Inset top highlight `inset 0 1.5px 1.5px 0 rgba(255,255,255,0.95)` + bottom counter-bevel `inset 0 -1.5px 1px 0 rgba(0,0,0,0.04)`.
-4. **Crisp Outer Hairline:** 1px border (`rgba(8, 8, 10, 0.08)` in light, `rgba(255, 255, 255, 0.14)` in dark) so edges are cleanly etched like cut crystal.
-5. **Atmospheric Backdrop:** Ambient floating luminous orbs behind the glass (`components/glass/AmbientAtmosphere.tsx`).
+Radii: `20px` cards, `26px` sheets. Goodbye gradients.
 
-## Typographic Hierarchy
-- **Display Hero:** Large light-weight uppercase sans (`font-light uppercase tracking-[-0.04em]`).
-- **Signature Statement:** Editorial serif italic (`font-serif italic text-accent-champagne`).
-- **Headings:** Architectural titles carrying their own weight without kickers or eyebrow tags.
-- **Monograph Meta:** `font-mono` with tabular numerals for coordinates, EXIF data, and status logs.
-- **Body:** Refined neutral sans with 65–70ch line measure (`leading-relaxed text-secondary`).
+## Typography
+- One family: the May UI SF Pro stack.
+- Display `clamp(2.4rem, 5vw, 3.9rem)`, weight 600, tracking `-0.04em`.
+- Page titles `clamp(2.1rem, 4vw, 3.2rem)`; section titles `clamp(1.65rem, 2.8vw, 2.25rem)`.
+- Body copy is May `body` at `line-height: 1.66`, secondary ink, max `60ch`.
 
-## Layout Patterns
-- **No Generic Card Grids:** Abolished equal-size boxed cards. Replaced with:
-  - Museum monograph photography salon with real photographic plates and EXIF metadata.
-  - Architectural living parameter specification sheets.
-  - Interactive live theme switcher for Jellyfin Liquid Glass.
-  - Editorial table-of-contents journal index for blog dispatches linking directly to `mrps.in`.
+## Surfaces & glass
+- Content cards and lists are flat surfaces with a soft two-layer shadow and hairline separators — calm, fast, no backdrop filter.
+- Glass is reserved for things that float: the header capsule, the mobile tab bar, modals, the command palette, popovers and toasts.
+- Icons are monochrome in soft gray tiles; status colours are avoided. No coloured badges or gradients.
 
-## Motion & Sensory Thesis
-- **3D Inertia Sculpture:** Torus Knot with real-time chromatic dispersion, caustics, and physical inertia on drag.
-- **Procedural Audio Synth:** Optional ambient harmonic sine drone (110Hz A2) synthesizing relaxing frequencies on user interaction in the caustics lab.
-- **Continuity:** Liquid glass navigation capsule with spring-based active tab indicator (`layoutId="activeNav"`).
-- **Reduced Motion:** Automatic fallback to calm states when `prefers-reduced-motion` is active.
+## Robot buddy (Dynamic Island in the header pill)
+- A living little character inside the header capsule. **Everything stays inside the capsule** — no bubble, no outer glow, no overlap with the name, nav or theme pill. Checked at 320 / 340 / 350 / 360 / 365 / 366 / 375 / 380 / 390 / 400 / 1024 / 1099 / 1100 / 1440 px.
+- **Expressive eyebrows (Clippy-inspired, kept on a short leash):** two small rounded brows sit above the eyes. They ride up and down with the gaze (`--bot-brow-amp`), lift on hover and keyboard focus, arch upward with a grin on happy, one brow pops for a cheeky wink, both jump for surprise on wow, and droop when sleepy. When idle, JS flashes a brow every 3.2–7.6 s — either a soft “oh?” with both brows or a curious one-brow “hmm?”. No body, no screen-wandering, no unsolicited popups: the Clippy energy lives entirely in the face.
+- **Light mode “day face”:** ink capsule, oval white eyes, full-size rounded brows (8 × 2.5 px), curved smile, honey-gold cheeks and a thin honey inner ring on reactions. Playful: quick random blinks, more fidgets.
+- **Dark mode “night face”:** graphite capsule, rounder “moon” eyes, smaller softer silver-white brows (7 × 2 px), silver cheeks and a silver inner ring. Calmer: slower blinks, slower brow flashes, sleeps sooner and deeper.
+- **Organic motion (JS-driven, not fixed CSS loops):** irregular blinks (1.4–4.8 s, occasional double-blinks, slow sleepy lids), random eye saccades whenever the pointer rests, pointer/touch tracking, gentle face lean toward wherever you look. Scroll glances hold while the page keeps moving (`--bot-y` stays ±0.9 until ~0.6 s after the last scroll tick).
+- **Quick to react:** home sections count as active as soon as their top reaches 72% of the viewport, context changes land after a 30 ms debounce (first greeting 600 ms after hydration), and every transient word lasts ~1.75–1.9 s — so scrolling from the hero into My Work flips the capsule to “Work / Made! / Built” within ~150 ms instead of lingering on “Hello!”. Speech expands in 380 ms. Theme switch guard is only 800 ms after load.
+- **Random, never canned:** phrases are drawn from small pools and never repeat back-to-back; poke reactions are random (happy / wink / wow) with varied words.
+- **Boredom cycle:** after quiet time it fidgets, then gets sleepy (drooping lids, drooping brows, calm mouth); dozing long enough earns one quiet nudge word; any movement, tap or scroll wakes it with a little “Oh! Hi”. Reaching the very top after reading earns a happy hop (the hero section supplies the greet word); reaching the bottom earns a quiet smile.
+- **Wide screens (≥1100px):** face + short phrase inside the capsule; eyes follow the mouse; hover lifts it and wakes cheeks + brows; click pokes it. Compact mode kicks in below 1100px so the longest phrases never touch the nav at 1024px.
+- **Tablet/phone (<1100px):** capsule swaps face ↔ one tiny word inside the same pill, type-on revealed, never overlapping the brand. Every compact word is capped at 6 characters (“Pics!”, “Shots”, “Hello!”, “Dark”, “Done!”, “Yay!”, “1/3”); at ≤380px the word drops to 10px with tighter padding. Worst-case clearance measured: 12–13 px at 320 and 390 px.
+- **Narrow-phone header fix:** the brand name used to slide underneath the robot below ~375 px. Now the name is 15 px at ≤400 px, and at ≤365 px it stacks neatly as “Mani Ratan / Singh” (14 px, two lines) with the avatar kept, header gap 8 px and lighter theme-pill padding — measured 20 px clear of the robot at 320 px, no overflow.
+- **Reacts to:** home sections, routes, photo sheet counters (“1/3”), project sheet, copied email (“Done!”), saved contact (“Yay!”), photo link copied (“Done!”), Light ↔ Dark switching (“Dark” / “Light” on compact; “Lights on — day!”, “Day face on”, “Night face on”, “Lights off — night” on wide screens).
+- **Haptics:** `lib/haptics.ts` gives a silent 5–12 ms tick on capable Android devices for tab changes, robot pokes, opening photos/projects, lightbox nav/zoom/share, theme toggle, copy email and save contact. Fires only during a real user gesture (`navigator.userActivation`).
+- Respects `prefers-reduced-motion` (no blinking, hopping, saccades, brow flashes, idle timers, scroll hint bob or view-transition clip; brows stay still via `--bot-brow-amp: 0px`; verified: 0 blinks and 1 gaze state over 4 s).
+
+## Motion
+- May UI spring curves and press feedback; staggered hero entrance, soft page fade, scroll reveals, breathing hero photo, pulsing clock colon, folding tab bar, adaptive bottom sheets.
+- **Circular theme reveal:** Dark ↔ Light uses the View Transitions API — the new theme opens as a soft 560 ms circle clipped from the button (`::view-transition-old/new(root)` default crossfade disabled). Falls back to an instant swap when reduced motion is on or the API is missing.
+- **Header reading-progress hairline:** a 2 px neutral line inside the header pill (`--mrps-progress` set on scroll) fades in only after scrolling starts.
+- **Mobile scroll cue:** a small “Scroll ⌄” hint under the hero buttons (phones only) that bobs gently and fades out after the first scroll.
+- **Press & micro-feedback:** photo cards compress to 0.985 on press; lightbox zoom chip and May buttons/cards keep their spring press; work rows and card arrows nudge on hover.
+- **Toasts** drop in just below the floating header (`padding-block-start: 4.75rem`) so the brand, robot and Dark/Light pill stay visible.
+- Everything respects `prefers-reduced-motion`.
+
+## Routes
+- `/` — hero, My work (4 featured rows), Photos (3 plates), Say hello. **Phones only:** short two-line bio + “More about me” link; hero photo stands alone (no caption bar); “See all …” links under Work/Photos move into the tab bar; footer keeps the copyright line only; “Scroll ⌄” cue under the hero buttons.
+- `/work` — all projects as simple cards; each opens an adaptive May `Sheet` (bottom sheet with drag grabber on phones, centred dialog on desktop; deep-linkable via `?project=`).
+- `/gallery` — all photos in a quiet grid with the shared adaptive photo sheet (bottom sheet on phones, dialog on desktop; keyboard arrows, swipe, EXIF, double-tap / double-click zoom around the tapped point with a 2.2× scale + 44 px zoom chip, Share copies `/gallery?photo=<id>` and robot says “Done!”, big Previous · Share · Close · Next buttons in a 2×2 grid on phones).
+- `/about` — portrait, story, quick facts.
+- `/connect` — email card with Email me / Copy email (“Copied” + check + toast + robot) / Save contact (downloads `Mani-Ratan-Singh.vcf` with name, email, links, location, motto; button flips to “Saved” + robot “Yay!”), plus GitHub, Instagram, mrps.in.
+- `/vault` — opens directly, no passcode wall; shows a calm "The vault is open" placeholder until private links and access control are enabled.
+- `⌘K` — optional keyboard command palette (no visible button).
+- Installable: PWA manifest + Apple web-app metadata so the site can be added to a phone home screen.

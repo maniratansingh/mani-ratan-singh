@@ -1,14 +1,14 @@
 export const siteConfig = {
   name: "Mani Ratan Pratap Singh",
   displayName: "Mani Ratan Singh",
-  title: "Mani Ratan Singh — My Simplicity Is My Identity",
+  title: "Mani Ratan Singh",
   description:
-    "Personal digital presence of Mani Ratan Pratap Singh (MRPS). Technologist, photographer, and homelab builder based in India.",
+    "Personal website of Mani Ratan Singh from Ayodhya, India. I enjoy exploring ideas, building what I find interesting, and taking photographs.",
   url: "https://maniratansingh.com",
   ogImage: "https://maniratansingh.com/og.jpg",
   author: "Mani Ratan Pratap Singh",
   initials: "MRPS",
-  motto: "My Simplicity Is My Identity",
+  motto: "I just build what I find interesting and have fun along the way.",
   location: "Ayodhya, Uttar Pradesh, India",
   links: {
     github: "https://github.com/maniratansingh",
@@ -17,12 +17,11 @@ export const siteConfig = {
     email: "mailto:email@mrps.in",
   },
   navItems: [
-    { label: "Home", href: "/" },
-    { label: "About", href: "/#about" },
-    { label: "Photography", href: "/#photography" },
-    { label: "Gallery", href: "/gallery" },
-    { label: "Works", href: "/#work" },
-    { label: "Connect", href: "/#connect" },
+    { label: "Work", href: "/work" },
+    { label: "Photos", href: "/gallery" },
+    { label: "About", href: "/about" },
+    { label: "Contact", href: "/connect" },
+    { label: "Vault", href: "/vault" },
   ],
 };
 

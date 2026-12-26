@@ -3,7 +3,7 @@
 ## Identity & Philosophy
 - Full Legal Name: Mani Ratan Pratap Singh
 - Known As: Mani Ratan Singh (MRPS)
-- Motto: "My Simplicity Is My Identity."
+- About: "I’m not a professional programmer. I enjoy exploring ideas, experimenting with AI coding tools. I just build what I find interesting and have fun along the way."
 - Geographic Base: Ayodhya, Uttar Pradesh, India
 - Primary Digital Home: https://maniratansingh.com
 - Technical Workbench & Homelab: https://mrps.in
@@ -17,68 +17,236 @@ His work lives between code, optics, and physical hardware—ranging from high-c
 
 ## Complete Project Catalog
 
-### 1. Jellyfin Liquid Glass
-- Category: Web & Design / Open Source UI
+_All 18 public repositories from github.com/maniratansingh (synced 27 December 2026)._
+
+### 1. Drishti Medical Store
+- Category: Community & Health · Featured on home
 - Status: Live
-- Year: 2025
+- Year: 2026
+- GitHub: https://github.com/maniratansingh/drishti-medical-store
+- URL: https://dms.piecs.org/
+- Description: A fast, static ophthalmic discovery and availability enquiry website for Drishti Medical Store in Basti, Uttar Pradesh. Built on Cloudflare Pages and Workers with zero build tooling, it lets patients and hospital visitors search 4,291 ophthalmic products in English or Hindi before collecting them at the counter.
+- Highlights:
+  - Hybrid client-side search across 4,291 ophthalmic products in English and Hindi
+  - Crawlable medicine pages, sitemap, llms.txt and a read-only public JSON API
+  - Rate-limited Telegram enquiry alerts through Cloudflare Workers — enquiry only, no online payments
+- Tech Stack: Cloudflare Workers, Vanilla JavaScript, May UI CSS, Static SEO.
+
+### 2. ESP32-C3 Universal BLE Remote
+- Category: Embedded Systems · Featured on home
+- Status: Active
+- Year: 2026
+- GitHub: https://github.com/maniratansingh/esp32c3-universal-remote
+- Description: A universal Bluetooth LE HID remote that runs entirely on an ESP32-C3 Mini. Your phone opens a self-contained web UI served from the chip's own Wi-Fi hotspot and becomes a smooth 111 Hz trackpad, a live three-layer QWERTY keyboard, a media and volume bar, and a per-device shortcut pad — no companion app, no internet, no external server.
+- Highlights:
+  - 111 Hz smooth cursor over a compact binary WebSocket, with no stutter on the shared radio
+  - One composite BLE 5.0 HID report map for macOS, Windows, Android phones and Android car stereos
+  - 100% offline UI stored in flash, one firmware dependency (NimBLE-Arduino), MIT licensed
+- Tech Stack: ESP32-C3, Arduino C++, BLE 5.0 HID, WebSockets.
+
+### 3. Water Tank Level Monitor
+- Category: Embedded Systems · Featured on home
+- Status: Live
+- Year: 2026
+- GitHub: https://github.com/maniratansingh/water-tank
+- URL: https://maniratansingh.github.io/water-tank/
+- Description: A budget DIY water tank monitor running entirely on an ESP8266 with a JSN-SR04M waterproof ultrasonic sensor. It serves a real-time WebSocket dashboard straight from flash — no cloud, no app, no internet needed — with a Liquid Glass tank visual, sensor glitch filtering and no-data protection.
+- Highlights:
+  - Whole build costs around ₹490: NodeMCU, waterproof ultrasonic sensor and a junction box
+  - Live stochastic water simulation and level dashboard served from the ESP8266 itself
+  - Sensor jump filter, reconnect guard and 500 ms watchdog for calm, trustworthy readings
+- Tech Stack: ESP8266, Arduino C++, WebSockets, Vanilla JavaScript.
+
+### 4. ShairDisplay
+- Category: Web & Design · Featured on home
+- Status: Live
+- Year: 2026
+- GitHub: https://github.com/maniratansingh/ShairDisplay
+- URL: https://maniratansingh.github.io/ShairDisplay/
+- Description: A room-scale Now Playing display and vintage hi-fi diagnostics monitor for Shairport Sync (AirPlay 2) on Raspberry Pi and Linux. It pairs album-art colour extraction with real hardware telemetry — AirPlay volume, ALSA DAC buffer depth and an IEEE 1588 PTP clock oscilloscope — on a 24/7 kiosk screen.
+- Highlights:
+  - Microsecond-accurate progress via D-Bus MPRIS with smooth 60 FPS monotonic interpolation
+  - Dual analogue VU meters reading live AirPlay volume and DAC buffer depth — zero fake data
+  - Kiosk-hardened: boots into full screen, auto-recovers Chromium and wakes the display when music starts
+- Tech Stack: JavaScript, Python, Shairport Sync, D-Bus MPRIS.
+
+### 5. Sant Kabir Fleet Shield
+- Category: Community & Health
+- Status: Active
+- Year: 2026
+- GitHub: https://github.com/maniratansingh/santkabir-fleet-shield
+- Description: A real-time outreach fleet command wallboard built for Sant Kabir Eye Hospital in Basti. Ambulances and vision screening vans stream their positions from a private Android client to a serverless Cloudflare Worker and Durable Object, drawing live routes on a TV kiosk map.
+- Highlights:
+  - 100% serverless on Cloudflare Workers with a single SQLite-backed Durable Object
+  - Live WebSocket fleet updates, 60-second snapshots and village routes from one hospital base
+  - MapLibre + React wallboard with TV kiosk mode and a 3D vehicle view
+- Tech Stack: Cloudflare Workers, Durable Objects, React, MapLibre.
+
+### 6. MRPS Telemetry
+- Category: Open Source
+- Status: Active
+- Year: 2026
+- GitHub: https://github.com/maniratansingh/mrps-telemetry
+- Description: A self-contained Linux telemetry product: a read-only collector and API plus a Liquid Glass dashboard, shipped as one .deb package and run as one systemd service. It reads /proc, /sys, smartctl, WireGuard, Tailscale and NVIDIA data and pushes updates over Server-Sent Events twice a second.
+- Highlights:
+  - One package, one process, one systemd service — API and dashboard talk over loopback
+  - Live Server-Sent Events updates at 2 Hz with automatic HTTP polling fallback
+  - Strictly read-only with no shell endpoints, no stored credentials and a signed APT repository
+- Tech Stack: TypeScript, Node.js, Linux /proc, Server-Sent Events.
+
+### 7. OpenMapIndia
+- Category: Open Source
+- Status: Live
+- Year: 2026
+- GitHub: https://github.com/maniratansingh/open-map-india
+- URL: https://maniratansingh.github.io/open-map-india/
+- Description: A 100% GitHub-native geocompute atlas covering every state, district and village in India with zero backend and zero API keys. Pick a village to see its nearest emergency hospital, nearest arterial highway and district health-access scores — all precomputed offline and drawn in the browser.
+- Highlights:
+  - 35 states and UTs, 594 districts, 373,988 settlements and 128,062 health facilities
+  - 0 ms client-side search over a static index, with no external geocoder or routing API
+  - Runs free forever on GitHub Pages; a separate vps-heavy branch adds dense turn-by-turn routing
+- Tech Stack: Vanilla JavaScript, WebGL, Python, GeoJSON.
+
+### 8. Ayodhya Phaco Center
+- Category: Community & Health
+- Status: Live
+- Year: 2026
+- GitHub: https://github.com/maniratansingh/ayodhya-phaco-center
+- URL: https://ayodhyaphacocenter.piecs.org/
+- Description: A fast, fully static website for Ayodhya Phaco Center with a dynamic appointment booking flow that sends requests to hospital staff through a Telegram bot. Built with plain HTML, CSS and JavaScript for near-instant loading on any phone.
+- Highlights:
+  - Appointment booking with automated Telegram notifications for hospital staff
+  - Zero layout shift, preloaded core assets and no framework weight
+  - Clear information on eye diagnostics, cataract surgery and PM-JAY free care
+- Tech Stack: HTML5, CSS3, Vanilla JavaScript, Telegram Bot API.
+
+### 9. Sunbeam Eye Hospital
+- Category: Community & Health
+- Status: Live
+- Year: 2026
+- GitHub: https://github.com/maniratansingh/sunbeam-eye-hospital
+- URL: https://sunbeameyehospital.piecs.org/
+- Description: A fast, fully static website for Sunbeam Eye Hospital in Sultanpur, Uttar Pradesh, with online appointment requests routed to staff via Telegram and clear details on eye treatments and PM-JAY support.
+- Highlights:
+  - Appointment booking with automated Telegram notifications for hospital staff
+  - Sub-second static pages with preloaded assets and zero layout shift
+  - Information on laser treatments, surgery and PM-JAY free surgical care
+- Tech Stack: HTML5, CSS3, Vanilla JavaScript, Telegram Bot API.
+
+### 10. Sant Kabir Eye Hospital
+- Category: Community & Health
+- Status: Live
+- Year: 2026
+- GitHub: https://github.com/maniratansingh/sant-kabir-eye-hospital
+- URL: https://santkabireyehospital.piecs.org/
+- Description: A fast, fully static website for Sant Kabir Eye Hospital in Basti, Uttar Pradesh, with online appointment requests routed to staff via Telegram and clear details on eye care, diagnostics and PM-JAY support.
+- Highlights:
+  - Appointment booking with automated Telegram notifications for hospital staff
+  - Sub-second static pages with preloaded assets and zero layout shift
+  - Information on cataract surgery, diagnostics and cashless PM-JAY care
+- Tech Stack: HTML5, CSS3, Vanilla JavaScript, Telegram Bot API.
+
+### 11. Jellyfin Liquid Glass
+- Category: Web & Design
+- Status: Live
+- Year: 2026
 - GitHub: https://github.com/maniratansingh/jellyfin-liquid-glass
-- Description: A ground-up custom UI theme for the Jellyfin web client inspired by Apple's Liquid Glass design language. Replaces rigid layout bars with multi-tiered frosted glass floating controls, object-like posters with subtle edge illumination, and zero external network fonts.
-- Architecture:
-  - Multi-layered glass weights (dialogs vs floating pills)
-  - Zero external HTTP requests for pure privacy and instantaneous rendering
-  - Full respect for native OS accessibility (prefers-reduced-motion, high contrast)
-  - Pure CSS custom properties and hardware-accelerated backdrop filters
+- Description: A luxury Liquid Glass CSS theme for Jellyfin, built on the Abyss Jellyfin foundation by AumGupta. It layers refracting frosted panels, an 8-colour shifting mesh backdrop, floating pill-shaped player controls and a calm three-button media detail page over the whole web client.
+- Highlights:
+  - Deep frosted glass panels with specular sheens and an animated 8-colour mesh gradient
+  - Detached floating player pills, a glass play orb and an ultra-thin overlay scrollbar
+  - Lighter blur budgets for mobile clients, with reduced-motion respected
+- Tech Stack: CSS Architecture, Glassmorphism, Jellyfin Web.
 
-### 2. mrps.in — The Technical Lab
-- Category: Web & Design / Edge Infrastructure
-- Status: Live
-- Year: 2025
-- URL: https://mrps.in
-- Description: The primary open engineering hub hosting homelab telemetry, C++ hardware write-ups, benchmarking reports, and open-source releases with ultra-fast edge loading.
-- Architecture:
-  - Sub-second response times with zero client-side tracking or script bloat
-  - Static edge deployment with global caching
-  - Serves as the raw engineering counterpart to maniratansingh.com
-
-### 3. MRPS Music — Web Vinyl Player
-- Category: Web & Design / Creative Audio
+### 12. MRPS Music — Web Vinyl Player
+- Category: Web & Design
 - Status: Live
 - Year: 2026
-- URL: https://mrps.in/projects/aesthetic-music-player/
 - GitHub: https://github.com/maniratansingh/aesthetic-music-player
-- Description: A sensory web audio experience featuring an interactive vinyl turntable simulation, procedural WebGL background shaders, and realistic needle-drop physics.
-- Tech Stack: WebGL 2.0, Web Audio API, Three.js, GLSL Shaders.
+- URL: https://maniratansingh.github.io/aesthetic-music-player/
+- Description: A glassy web audio player built around an interactive vinyl turntable, a procedural WebGL ambient shader, structured playlists and an installable PWA shell. It also supports car and steering-wheel controls through the Media Session API.
+- Highlights:
+  - Interactive vinyl turntable with a WebGL 2.0 fluid ambient shader and physical tonearm
+  - Installable PWA with service worker and a standalone app window
+  - Media Session controls for car dashboards, steering wheels and lock screens
+- Tech Stack: WebGL, Web Audio API, PWA, Media Session API.
 
-### 4. Purvanchal Eye Hospitals Web System
-- Category: Community & Health / Public Infrastructure
+### 13. Mani Ratan Singh — Personal Website
+- Category: Web & Design
 - Status: Live
 - Year: 2026
-- URL: https://mrps.in/blog/2026-07-18-building-websites-for-purvanchal-eye-hospitals/
-- Description: Designed and deployed fast, accessible websites for real hospitals in Eastern Uttar Pradesh, including Ayodhya Phaco Center, Sunbeam Eye Hospital, and Sant Kabir Eye Hospital.
-- Impact: Sub-second load times on rural 3G/4G cellular connections with zero framework bloat, providing critical patient appointment and ophthalmology service directions.
+- GitHub: https://github.com/maniratansingh/mani-ratan-singh
+- URL: https://maniratansingh.com
+- Description: This website: a quiet, readable personal home for work, photography and contact. It is built with Next.js, React and the May UI design system, with a restrained Liquid Glass layer, a theme that switches with a circular reveal, and a little robot companion living in the header.
+- Highlights:
+  - Mobile-first with large readable type, 48px+ touch targets, light and dark themes
+  - May UI components with a restrained Liquid Glass header, tab bar and bottom sheets
+  - Reactive header robot, circular View Transitions theme switch and installable PWA metadata
+- Tech Stack: Next.js, React, TypeScript, May UI.
 
-### 5. High-Precision GPS Clock
+### 14. mrps.in — The Technical Lab
+- Category: Web & Design
+- Status: Live
+- Year: 2026
+- GitHub: https://github.com/maniratansingh/me
+- URL: https://mrps.in
+- Description: My open engineering workbench at mrps.in — homelab notes, hardware write-ups, photography archives and project pages. Built with plain HTML and CSS, a small Pandoc pipeline and Cloudflare Pages, with parallel files made for humans and machines.
+- Highlights:
+  - Plain HTML, CSS and a small Pandoc build — no front-end framework
+  - Readable pages alongside llms.txt, sitemap and robots.txt for machines
+  - Collects hardware write-ups, blog posts and project notes in one archive
+- Tech Stack: HTML, CSS, Pandoc, Cloudflare Pages.
+
+### 15. ESP8266 Smart LED Matrix Clock
 - Category: Embedded Systems
 - Status: Active
 - Year: 2026
-- URL: https://mrps.in/projects/gpsclock/
-- Description: An autonomous, satellite-synchronized hardware timekeeper powered by a u-blox Neo-6M GPS receiver, MAX7219 matrix display, and SSD1306 OLED telemetry interface.
-- Tech Stack: Embedded C++, Neo-6M GPS, SPI/I2C buses, non-blocking microcontroller loops.
+- GitHub: https://github.com/maniratansingh/wificlock
+- Description: A feature-rich smart clock built on an ESP8266 NodeMCU driving a MAX7219 LED matrix. It keeps IST time over NTP, shows morning weather from Open-Meteo, scrolls birthday and holiday greetings, and exposes a mobile web dashboard for messages and settings.
+- Highlights:
+  - NTP time sync in IST with a custom 3×5 font and seconds animation
+  - Morning weather from Open-Meteo plus built-in holiday and birthday greetings
+  - Smooth horizontal scrolling across chained MAX7219 matrices with a web dashboard
+- Tech Stack: ESP8266, Arduino C++, MAX7219, Open-Meteo API.
 
-### 6. Offline Image Compressor for Android
-- Category: Open Source / Mobile Systems
-- Status: Live
-- Year: 2026
-- URL: https://mrps.in/projects/image-compressor-mrps/
-- Description: A clean, offline Android utility designed to compress high-resolution photos directly on-device without cloud uploads or background trackers. Built natively in Kotlin with Android Jetpack.
-
-### 7. RP2040 OLED Macropad
-- Category: Embedded Systems / Tactile Hardware
+### 16. RP2040 OLED Macropad
+- Category: Embedded Systems
 - Status: Active
-- Year: 2024
+- Year: 2026
 - GitHub: https://github.com/maniratansingh/rp2040-oled-macropad
 - URL: https://mrps.in/projects/rp2040-oled-macropad/
-- Description: Bespoke physical input macropad powered by the Raspberry Pi RP2040 microcontroller with hot-swappable mechanical switches, rotary encoder, and monochrome OLED screen. Features sub-millisecond key debouncing and real-time telemetry.
+- Description: A 16-key USB macro pad built with CircuitPython on a Raspberry Pi Pico W, a 128×64 SSD1306 OLED, a rotary encoder and an embedded Wi-Fi web UI. It handles macOS shortcuts, media controls and remote browser commands, with a stability-hardened branch that keeps everything responsive under rapid input.
+- Highlights:
+  - 4×4 keypad, rotary encoder and an OLED showing volume, last action and Wi-Fi address
+  - Wi-Fi web UI to control the pad from any phone or browser on the local network
+  - Edge-detected debouncing, OLED throttling and protected I2C/USB calls for reliability
+- Tech Stack: RP2040, CircuitPython, SSD1306 OLED, Wi-Fi.
+
+### 17. High-Precision GPS Clock
+- Category: Embedded Systems
+- Status: Active
+- Year: 2026
+- GitHub: https://github.com/maniratansingh/gpsclock
+- URL: https://mrps.in/projects/gpsclock/
+- Description: A dual-display GPS clock built on an Arduino Nano with a Neo-6M GPS module, MAX7219 LED matrix and SSD1306 OLED. It syncs time from satellites, shows live latitude, longitude, speed and altitude, and keeps ticking on its internal oscillator if the fix drops.
+- Highlights:
+  - Anti-freeze fallback: the internal oscillator keeps time under bridges or when GPS is lost
+  - Persistent last-known location, split 2D/3D fix logic and Null Island defense
+  - Silent-window I2C sync and cached MAX7219 updates keep the 64-byte serial buffer safe
+- Tech Stack: Arduino C++, Neo-6M GPS, MAX7219, SSD1306 OLED.
+
+### 18. Offline Image Compressor for Android
+- Category: Open Source
+- Status: Live
+- Year: 2026
+- GitHub: https://github.com/maniratansingh/Image-Compressor-MRPS
+- URL: https://mrps.in/projects/image-compressor-mrps/
+- Description: An offline Android utility that compresses photos directly on-device — no internet, no accounts, no analytics, nothing uploaded. Choose the output dimensions and quality, then save the smaller file.
+- Highlights:
+  - 100% offline processing on the phone's own processor
+  - No tracking, no analytics and no accounts required
+  - Customizable dimensions and quality for every image
+- Tech Stack: Kotlin, Android, Image Processing.
 
 ---
 

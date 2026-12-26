@@ -7,14 +7,14 @@ const description =
   "A growing public photographic gallery by Mani Ratan Singh — long exposures, architecture, night skies, and quiet observations after dark.";
 
 export const metadata: Metadata = {
-  title: "Gallery",
+  title: "Photos",
   description,
   alternates: { canonical: "/gallery" },
   openGraph: {
     type: "website",
     locale: "en_US",
     url: "/gallery",
-    title: "Gallery | Mani Ratan Singh",
+    title: "Photos | Mani Ratan Singh",
     description,
     siteName: siteConfig.name,
     images: [
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Gallery | Mani Ratan Singh",
+    title: "Photos | Mani Ratan Singh",
     description,
     creator: "@maniratansingh",
     images: ["/og.jpg"],

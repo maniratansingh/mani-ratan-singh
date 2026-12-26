@@ -16,34 +16,25 @@
     "portfolio",
     "nextjs",
     "react",
+    "may-ui",
     "liquid-glass",
-    "webgl",
-    "threejs"
+    "design-engineering"
   ],
   "author": "Mani Ratan Pratap Singh",
   "license": "MIT",
   "type": "module",
   "dependencies": {
-    "clsx": "^2.1.1",
-    "framer-motion": "^14.8.0",
-    "lucide-react": "^1.64.0",
+    "@adit_firdaus/may-ui": "file:../may-ui",
     "next": "^16.4.3",
-    "next-themes": "^0.4.6",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "tailwind-merge": "^3.7.0",
-    "three": "^0.186.1"
+    "react-icons": "^5.7.0"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4.3.3",
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
-    "@types/three": "^0.186.0",
-    "autoprefixer": "^10.6.2",
-    "postcss": "^8.5.32",
     "serve": "^14.2.7",
-    "tailwindcss": "^4.3.3",
     "typescript": "^7.0.2",
     "wrangler": "^4.158.0"
   }

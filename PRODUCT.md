@@ -3,7 +3,7 @@
 <!-- impeccable:product-schema 1 -->
 
 ## Platform
-Web (Next.js 16 App Router, TypeScript, Tailwind CSS, Framer Motion, Three.js)
+Web (Next.js 16 App Router, TypeScript, May UI `@adit_firdaus/may-ui`, Liquid Glass CSS)
 
 ## Subject & Identity
 Mani Ratan Singh (MRPS) — Technologist, Designer, and Maker.
@@ -28,4 +28,4 @@ Design directors, founders, creative engineers, and technologists who appreciate
 
 ## Primary Anchor
 - **Primary Hub:** `mrps.in`
-- **Key Artifacts:** Jellyfin Liquid Glass, mrps.in, Aesthetic Vinyl Player, RP2040 OLED Macropad, WiFi Clock, Legal AI Batch Processor.
+- **Key Artifacts:** Drishti Medical Store, ESP32-C3 Universal BLE Remote, Water Tank Level Monitor, ShairDisplay, OpenMapIndia, MRPS Telemetry, Jellyfin Liquid Glass, MRPS Music vinyl player, RP2040 OLED Macropad, the eye-hospital websites, and this website itself — see `config/projects.ts` for all 18 public repositories.

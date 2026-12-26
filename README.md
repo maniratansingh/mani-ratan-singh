@@ -13,7 +13,7 @@
 
 **Personal Digital Presence, Engineering Workbench & Visual Monograph**
 
-*"My Simplicity Is My Identity"*
+*"I just build what I find interesting and have fun along the way"*
 
 [![Production Status](https://img.shields.io/badge/Production-Live-emerald?style=flat-square&logo=cloudflare)](https://maniratansingh.com)
 [![Next.js 16](https://img.shields.io/badge/Next.js-16.4-black?style=flat-square&logo=next.js)](https://nextjs.org)

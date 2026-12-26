@@ -15,25 +15,27 @@ export const siteContent = {
     name: "Mani Ratan Singh",
     fullName: "Mani Ratan Pratap Singh",
     monogram: "MRPS",
-    motto: "My Simplicity Is My Identity.",
+    motto: "I just build what I find interesting and have fun along the way.",
     supportingText:
-      "Learner, builder, and photographer based in India. Tinkering with embedded hardware, experimenting with clean code, and exploring quiet perspectives after dark.",
+      "I’m not a professional programmer. I enjoy exploring ideas, experimenting with AI coding tools. I just build what I find interesting and have fun along the way.",
+    supportingTextShort:
+      "I’m not a professional programmer. I just build what I find interesting and have fun along the way.",
     cta: {
-      primary: "Selected Works",
-      primaryHref: "/#work",
-      secondary: "Visit mrps.in (Technical Lab)",
-      secondaryHref: "https://mrps.in",
+      primary: "See my work",
+      primaryHref: "/work",
+      secondary: "Contact me",
+      secondaryHref: "/connect",
     },
   },
 
   about: {
     title: "About Me",
     subtitle: "A Perpetual Learner",
-    quote: "My Simplicity Is My Identity.",
+    quote: "I just build what I find interesting and have fun along the way.",
     storyParagraphs: [
-      "I’m Mani Ratan Pratap Singh—a student, tinkerer, and lifelong learner based in Ayodhya, Uttar Pradesh, India. I don’t believe in inflated titles or complex buzzwords. At heart, I’m simply someone who loves understanding how things work from the ground up, whether that’s low-level microcontroller code, homelab networking, or the behavior of light through a camera lens.",
-      "Most of my days are spent exploring and learning in public. Sometimes that means writing C++ firmware for an RP2040 board, testing local tools on my computer, or walking with a tripod at blue hour to capture long exposures. Other times, it means helping build fast, simple websites for local eye hospitals in Purvanchal so patients can find care without dealing with slow, bloated web pages.",
-      "To me, the best technology is quiet, honest, and respectful of people’s time. Everything you see here is a small window into my learning notes, hands-on experiments, and things built with genuine curiosity.",
+      "I’m not a professional programmer. I enjoy exploring ideas and experimenting with AI coding tools. I just build what I find interesting and have fun along the way.",
+      "I live in Ayodhya, India. I like computers, small gadgets, and taking photographs, mostly at night.",
+      "This website is a small place to share my work, my photos, and how to contact me. Thank you for visiting.",
     ],
     learningFocus: [
       "Embedded C++ & RP2040 Microcontrollers",
@@ -64,7 +66,7 @@ export const siteContent = {
     ],
     stats: [
       { label: "Name", value: "Mani Ratan Pratap Singh" },
-      { label: "Motto", value: "My Simplicity Is My Identity" },
+      { label: "Motto", value: "Build what is interesting and have fun" },
       { label: "Workbench", value: "mrps.in (Open Experiments)" },
       { label: "Interests", value: "Hardware · Code · Photography" },
       { label: "Location", value: "Ayodhya, Uttar Pradesh, India" },
@@ -193,6 +195,6 @@ export const siteContent = {
       { name: "GitHub", handle: "@maniratansingh", url: "https://github.com/maniratansingh" },
       { name: "Photography Archive", handle: "mrps.in/photos", url: "https://mrps.in/photos/" },
     ],
-    closingNote: "Mani Ratan Pratap Singh — My Simplicity Is My Identity.",
+    closingNote: "Mani Ratan Pratap Singh — Ayodhya, India.",
   },
 };

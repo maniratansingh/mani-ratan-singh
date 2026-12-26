@@ -2,19 +2,27 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { siteConfig } from "@/config/site";
 import { projects } from "@/config/projects";
-import { ThemeProvider } from "@/components/theme/ThemeProvider";
-import { Navbar } from "@/components/navigation/Navbar";
-import { AmbientAtmosphere } from "@/components/glass/AmbientAtmosphere";
+import { AppProviders } from "@/components/providers/AppProviders";
+import { SiteRoot } from "@/components/providers/SiteRoot";
 
 export const viewport: Viewport = {
-  themeColor: "#0b0b0e",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f2f2f7" },
+    { media: "(prefers-color-scheme: dark)", color: "#000000" },
+  ],
 };
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
+  applicationName: "Mani Ratan Singh",
+  appleWebApp: {
+    capable: true,
+    title: "Mani Ratan Singh",
+    statusBarStyle: "default",
+  },
   title: {
     default: "Mani Ratan Singh",
     template: `%s | ${siteConfig.name}`,
@@ -26,13 +34,10 @@ export const metadata: Metadata = {
   keywords: [
     "Mani Ratan Singh",
     "MRPS",
-    "Creative Technologist",
-    "Liquid Glass",
-    "Design Engineering",
-    "Three.js",
-    "WebGL",
-    "Next.js",
-    "Luxury Editorial",
+    "Ayodhya",
+    "Personal website",
+    "Photography",
+    "Projects",
   ],
   authors: [{ name: siteConfig.name, url: siteConfig.url }],
   creator: siteConfig.name,
@@ -88,7 +93,7 @@ export default function RootLayout({
         url: siteConfig.url,
         image: `${siteConfig.url}/author-640.webp`,
         email: "email@mrps.in",
-        jobTitle: "Systems Builder, Creative Technologist & Photographer",
+        jobTitle: "Curious builder and photographer",
         description: siteConfig.description,
         address: {
           "@type": "PostalAddress",
@@ -102,14 +107,10 @@ export default function RootLayout({
           siteConfig.links.github,
         ],
         knowsAbout: [
-          "Liquid Glass Design Engineering",
-          "Apple Silicon AI Clusters & Distributed Computing",
-          "RP2040 & ESP32 Microcontrollers",
-          "Regional Public Healthcare Digital Infrastructure",
-          "Jellyfin Media Server Architecture",
-          "WebGL & Procedural Shaders",
-          "C++ and Embedded Systems",
-          "Nocturnal Long-Exposure Photography",
+          "Exploring ideas",
+          "AI coding tools",
+          "Computers and small gadgets",
+          "Photography",
         ],
       },
       {
@@ -148,12 +149,10 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="antialiased min-h-screen selection:bg-[var(--accent-champagne)] selection:text-black relative overflow-x-hidden">
-        <ThemeProvider>
-          <AmbientAtmosphere />
-          <Navbar />
-          <main className="relative z-10 flex flex-col">{children}</main>
-        </ThemeProvider>
+      <body>
+        <AppProviders>
+          <SiteRoot>{children}</SiteRoot>
+        </AppProviders>
       </body>
     </html>
   );

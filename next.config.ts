@@ -3,6 +3,7 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   output: "export",
   reactStrictMode: true,
+  devIndicators: false,
   allowedDevOrigins: [
     "44.44.44.215",
     "44.44.44.215:3000",

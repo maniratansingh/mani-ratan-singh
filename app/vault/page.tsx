@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { VaultPortal } from "@/components/vault/VaultPortal";
 
 export const metadata: Metadata = {
-  title: "Infrastructure Vault",
-  description: "Private homelab infrastructure, subdomains, and internal nodes.",
+  title: "Vault",
+  description: "Private links and services.",
   robots: {
     index: false,
     follow: false,
