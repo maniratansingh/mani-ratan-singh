@@ -16,6 +16,21 @@ html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
   scroll-padding-top: 6.5rem;
+  background-color: #f5f5f7;
+  color-scheme: light;
+}
+
+/* The site's own Light/Dark choice drives the document canvas, overscroll
+   colour, native controls and browser UI — kept in sync by the boot script in
+   app/layout.tsx and by AppProviders. */
+html[data-mrps-theme="light"] {
+  background-color: #f5f5f7;
+  color-scheme: light;
+}
+
+html[data-mrps-theme="dark"] {
+  background-color: #000000;
+  color-scheme: dark;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -38,6 +53,12 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+}
+
+html[data-mrps-theme="dark"],
+html[data-mrps-theme="dark"] body {
+  background-color: #000000;
+  color: #f5f5f7;
 }
 
 button,
@@ -169,7 +190,7 @@ a {
   color: var(--may-color-text);
 }
 
-.mrps-root[data-may-theme="dark"] {
+:is(.mrps-root[data-may-theme="dark"], html[data-mrps-theme="dark"] .mrps-root) {
   --mrps-glass-strong: rgba(28, 28, 30, 0.86);
   --mrps-rim:
     inset 0 1px 0 rgba(255, 255, 255, 0.07),
@@ -546,7 +567,9 @@ a {
 
 @media (max-width: 899px) {
   .mrps-footer {
-    padding-block-end: calc(var(--may-tabbar-h, 3.5rem) + var(--may-inset-bottom, 0px) + var(--may-space-8));
+    padding-block-end: calc(
+      var(--may-tabbar-h, 3.25rem) + 0.375rem + var(--may-inset-bottom, 0px) + var(--may-space-8)
+    );
   }
 }
 
@@ -1182,12 +1205,6 @@ a {
   }
 }
 
-.mrps-root .may-tab-bar__label {
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0;
-}
-
 .mrps-root .may-card__title {
   font-size: 1.3125rem;
   line-height: 1.35;
@@ -1665,16 +1682,30 @@ a {
  * Floating Liquid Glass tab bar — folds to icons on scroll down
  * ------------------------------------------------------------------ */
 
+/* May's fixed bar pairs `inset-inline` with `width: 100%`, which pushed the
+   whole capsule 16px off centre. Auto width + the same insets keeps it dead
+   centre. Equal-width slots, a constant capsule width and a taller pill mean
+   nothing shifts when labels fold away and every tab has the same hit area. */
+.mrps-tabbar {
+  --may-tabbar-h: 3.625rem;
+}
+
+.mrps-tabbar .may-tab-bar[data-fixed="true"] {
+  width: auto;
+}
+
 .mrps-tabbar .may-tab-bar__capsule {
   background-image: linear-gradient(
     180deg,
     rgba(255, 255, 255, 0.34) 0%,
     rgba(255, 255, 255, 0) 55%
   );
+  width: min(100%, 21rem);
+  padding-inline: var(--may-space-2);
   transition: box-shadow 560ms var(--may-spring-smooth);
 }
 
-.mrps-root[data-may-theme="dark"] .mrps-tabbar .may-tab-bar__capsule {
+:is(.mrps-root[data-may-theme="dark"], html[data-mrps-theme="dark"] .mrps-root) .mrps-tabbar .may-tab-bar__capsule {
   background-image: linear-gradient(
     180deg,
     rgba(255, 255, 255, 0.1) 0%,
@@ -1682,21 +1713,46 @@ a {
   );
 }
 
-.mrps-tabbar .may-tab-bar__label {
+.mrps-tabbar .may-tab-bar__item {
+  flex: 1 1 0;
+  min-width: 0;
+  padding-inline: 6px;
+  gap: var(--may-space-1);
+}
+
+.mrps-root .mrps-tabbar .may-tab-bar__label {
   display: inline-block;
   max-width: 6rem;
   overflow: hidden;
   white-space: nowrap;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0;
   transition:
-    max-width 540ms var(--may-spring-snappy),
-    opacity 280ms ease,
-    transform 460ms var(--may-spring-snappy);
+    max-width 420ms var(--may-spring-snappy),
+    opacity 240ms ease,
+    transform 380ms var(--may-spring-snappy);
+}
+
+.mrps-root .mrps-tabbar .may-tab-bar__item[aria-current="page"] .may-tab-bar__label {
+  font-weight: 600;
+}
+
+/* Folded state: the label leaves the flow completely, so the glyph sits in
+   the true optical centre of its slot (before, the hidden label still took up
+   21px and lifted the icon 10px above centre). */
+.mrps-tabbar[data-compact="true"] .may-tab-bar__item {
+  gap: 0;
 }
 
 .mrps-tabbar[data-compact="true"] .may-tab-bar__label {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 8px;
   max-width: 0;
   opacity: 0;
-  transform: translateY(4px);
+  transform: translateY(5px) scale(0.92);
+  pointer-events: none;
 }
 
 /* ------------------------------------------------------------------ *
@@ -1747,7 +1803,7 @@ a {
 }
 
 /* Dark mode: a different, rounder moon face on a graphite capsule */
-.mrps-root[data-may-theme="dark"] .mrps-bot {
+:is(.mrps-root[data-may-theme="dark"], html[data-mrps-theme="dark"] .mrps-root) .mrps-bot {
   --bot-accent: #d5d8de;
 
   background: #27272a;
@@ -1757,32 +1813,32 @@ a {
     0 2px 10px rgba(0, 0, 0, 0.5);
 }
 
-.mrps-root[data-may-theme="dark"] .mrps-bot__eye {
+:is(.mrps-root[data-may-theme="dark"], html[data-mrps-theme="dark"] .mrps-root) .mrps-bot__eye {
   width: 8px;
   height: 8px;
   border-radius: 50%;
 }
 
-.mrps-root[data-may-theme="dark"] .mrps-bot__face {
+:is(.mrps-root[data-may-theme="dark"], html[data-mrps-theme="dark"] .mrps-root) .mrps-bot__face {
   gap: 3px;
 }
 
-.mrps-root[data-may-theme="dark"] .mrps-bot__brow {
+:is(.mrps-root[data-may-theme="dark"], html[data-mrps-theme="dark"] .mrps-root) .mrps-bot__brow {
   width: 7px;
   height: 2px;
   background: #f4f4f5;
   opacity: 0.94;
 }
 
-.mrps-root[data-may-theme="dark"] .mrps-bot__brow--left {
+:is(.mrps-root[data-may-theme="dark"], html[data-mrps-theme="dark"] .mrps-root) .mrps-bot__brow--left {
   transform: translateY(calc(var(--bot-y, 0) * var(--bot-brow-amp, 0.6px))) rotate(1.5deg);
 }
 
-.mrps-root[data-may-theme="dark"] .mrps-bot__brow--right {
+:is(.mrps-root[data-may-theme="dark"], html[data-mrps-theme="dark"] .mrps-root) .mrps-bot__brow--right {
   transform: translateY(calc(var(--bot-y, 0) * var(--bot-brow-amp, 0.6px))) rotate(-1.5deg);
 }
 
-.mrps-root[data-may-theme="dark"] .mrps-bot__mouth {
+:is(.mrps-root[data-may-theme="dark"], html[data-mrps-theme="dark"] .mrps-root) .mrps-bot__mouth {
   width: 9px;
   height: 4px;
   border-bottom-width: 1.8px;
@@ -1837,7 +1893,7 @@ a {
     0 2px 8px rgba(0, 0, 0, 0.2);
 }
 
-.mrps-root[data-may-theme="dark"] .mrps-bot[data-mood] {
+:is(.mrps-root[data-may-theme="dark"], html[data-mrps-theme="dark"] .mrps-root) .mrps-bot[data-mood] {
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.18),
     inset 0 0 0 1.5px color-mix(in srgb, var(--bot-accent) 55%, transparent),
@@ -1920,7 +1976,7 @@ a {
   transition: transform 90ms ease-in;
 }
 
-.mrps-root[data-may-theme="dark"] .mrps-bot__eye .mrps-bot__eye-shape {
+:is(.mrps-root[data-may-theme="dark"], html[data-mrps-theme="dark"] .mrps-root) .mrps-bot__eye .mrps-bot__eye-shape {
   border-radius: 50%;
 }
 
@@ -2117,7 +2173,7 @@ a {
   opacity: 0.7;
 }
 
-.mrps-root[data-may-theme="dark"] .mrps-bot[data-mood="sleepy"] .mrps-bot__eye {
+:is(.mrps-root[data-may-theme="dark"], html[data-mrps-theme="dark"] .mrps-root) .mrps-bot[data-mood="sleepy"] .mrps-bot__eye {
   transform: translateY(1.5px) scaleY(0.36);
 }
 
@@ -2166,7 +2222,7 @@ a {
     margin-inline-end 320ms var(--may-spring-smooth);
 }
 
-.mrps-root[data-may-theme="dark"] .mrps-bot__say {
+:is(.mrps-root[data-may-theme="dark"], html[data-mrps-theme="dark"] .mrps-root) .mrps-bot__say {
   color: #f3f4f6;
 }
 
@@ -2212,7 +2268,7 @@ a {
     gap: 1px;
   }
 
-  .mrps-root[data-may-theme="dark"] .mrps-bot__face {
+  :is(.mrps-root[data-may-theme="dark"], html[data-mrps-theme="dark"] .mrps-root) .mrps-bot__face {
     gap: 2px;
   }
 
@@ -2226,7 +2282,7 @@ a {
     height: 2px;
   }
 
-  .mrps-root[data-may-theme="dark"] .mrps-bot__brow {
+  :is(.mrps-root[data-may-theme="dark"], html[data-mrps-theme="dark"] .mrps-root) .mrps-bot__brow {
     width: 6.5px;
     height: 1.75px;
   }
@@ -2240,7 +2296,7 @@ a {
     height: 9px;
   }
 
-  .mrps-root[data-may-theme="dark"] .mrps-bot__eye {
+  :is(.mrps-root[data-may-theme="dark"], html[data-mrps-theme="dark"] .mrps-root) .mrps-bot__eye {
     width: 7px;
     height: 7px;
   }
@@ -2297,7 +2353,7 @@ a {
     gap: 0.5px;
   }
 
-  .mrps-root[data-may-theme="dark"] .mrps-bot__face {
+  :is(.mrps-root[data-may-theme="dark"], html[data-mrps-theme="dark"] .mrps-root) .mrps-bot__face {
     gap: 1.5px;
   }
 
@@ -2311,7 +2367,7 @@ a {
     height: 1.75px;
   }
 
-  .mrps-root[data-may-theme="dark"] .mrps-bot__brow {
+  :is(.mrps-root[data-may-theme="dark"], html[data-mrps-theme="dark"] .mrps-root) .mrps-bot__brow {
     width: 5.5px;
     height: 1.5px;
   }
@@ -2325,7 +2381,7 @@ a {
     height: 7.5px;
   }
 
-  .mrps-root[data-may-theme="dark"] .mrps-bot__eye {
+  :is(.mrps-root[data-may-theme="dark"], html[data-mrps-theme="dark"] .mrps-root) .mrps-bot__eye {
     width: 6px;
     height: 6px;
   }
@@ -2397,7 +2453,9 @@ a {
   .mrps-header__progress::after,
   .mrps-scroll-hint,
   .mrps-lightbox__img,
-  .mrps-lightbox__zoom {
+  .mrps-lightbox__zoom,
+  .mrps-tabbar .may-tab-bar__label,
+  .mrps-tabbar .may-tab-bar__item {
     transition: none;
   }
 

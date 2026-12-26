@@ -9,11 +9,18 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f2f2f7" },
-    { media: "(prefers-color-scheme: dark)", color: "#000000" },
-  ],
+  // One theme-color meta, kept in sync with the site's own Light/Dark choice
+  // by the inline boot script below and AppProviders. This is what lets
+  // Safari's Liquid Glass toolbar and Chrome's address bar follow the site
+  // theme instead of staying on the OS preference.
+  themeColor: "#f5f5f7",
 };
+
+// Runs before first paint: resolves the visitor's saved Light/Dark choice (or
+// the OS preference on a first visit), then paints <html>, color-scheme and
+// the browser toolbar's theme-color to match straight away — no flash, and the
+// browser chrome follows the site the moment it loads.
+const themeBootScript = `(function(){try{var s=null;try{s=localStorage.getItem("mrps.theme")}catch(e){}var m=(s==="dark"||s==="light")?s:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");var r=document.documentElement;r.setAttribute("data-mrps-theme",m);r.style.colorScheme=m;function paint(create){var c=m==="dark"?"#000000":"#f5f5f7";var l=document.querySelectorAll('meta[name="theme-color"]');if(!l.length&&create){var t=document.createElement("meta");t.setAttribute("name","theme-color");document.head.appendChild(t);l=[t]}for(var i=0;i<l.length;i++){l[i].removeAttribute("media");l[i].setAttribute("content",c)}}paint(false);document.addEventListener("DOMContentLoaded",function(){paint(true)});window.addEventListener("load",function(){paint(true)})}catch(e){}})();`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -144,6 +151,7 @@ export default function RootLayout({
   return (
     <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

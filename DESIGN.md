@@ -33,7 +33,15 @@ Radii: `20px` cards, `26px` sheets. Goodbye gradients.
 ## Surfaces & glass
 - Content cards and lists are flat surfaces with a soft two-layer shadow and hairline separators — calm, fast, no backdrop filter.
 - Glass is reserved for things that float: the header capsule, the mobile tab bar, modals, the command palette, popovers and toasts.
+- **Floating tab bar polish:** centred by overriding May's `width: 100%` + `inset-inline` clash (which pushed the capsule 16 px right); capsule is `min(100%, 21rem)` wide with four equal-width slots, 58 px tall, 13 px labels (500 weight, 600 when active) and a constant width between expanded and folded states. When labels fold away on scroll they leave the flex flow, so the glyph sits in the true optical centre of its slot instead of riding 10 px high.
 - Icons are monochrome in soft gray tiles; status colours are avoided. No coloured badges or gradients.
+
+## Browser chrome follows the site theme
+- The site has one theme, chosen by the visitor (or the OS on a first visit) — never a mismatch between the page and the browser around it.
+- **Boot script before first paint** (`app/layout.tsx`): reads the saved `mrps.theme` or the OS preference, then sets `<html data-mrps-theme="light|dark">`, `color-scheme`, and every `meta[name="theme-color"]` (`#f5f5f7` light / `#000000` dark) before anything paints — no flash, no light notch on a dark page.
+- **`AppProviders`** keeps `<html>`, `color-scheme` and `theme-color` in sync whenever the theme changes (including inside the View Transition callback, so the circular reveal screenshot already carries the new background). This is what makes Safari's Liquid Glass toolbar and Chrome's address bar tint themselves to match the site rather than the OS.
+- **Live OS follow until pinned:** with no saved choice, a `prefers-color-scheme` change (e.g. system switching to dark at sunset) flips the whole site + browser chrome live; once the visitor taps Dark/Light, that choice is saved and wins.
+- `html`/`body` backgrounds and the overscroll area are driven by `html[data-mrps-theme]`; all dark token rules match `:is(.mrps-root[data-may-theme="dark"], html[data-mrps-theme="dark"] .mrps-root)` so the first paint is already dark before hydration.
 
 ## Robot buddy (Dynamic Island in the header pill)
 - A living little character inside the header capsule. **Everything stays inside the capsule** — no bubble, no outer glow, no overlap with the name, nav or theme pill. Checked at 320 / 340 / 350 / 360 / 365 / 366 / 375 / 380 / 390 / 400 / 1024 / 1099 / 1100 / 1440 px.
